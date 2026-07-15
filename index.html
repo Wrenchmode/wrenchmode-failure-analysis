@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta
     name="description"
-    content="WrenchMode helps maintenance teams diagnose failures faster, reduce downtime, and preserve tribal knowledge."
+    content="WrenchMode helps industrial maintenance teams diagnose equipment failures faster, standardize troubleshooting, and reduce downtime."
   />
-  <title>WrenchMode | Failure Analysis Engine</title>
+  <title>WrenchMode | Diagnose Equipment Failures Faster</title>
   <style>
     :root {
       --bg: #060b14;
@@ -575,6 +575,85 @@
 
     .corrective-action p { margin: 0; color: var(--muted); font-size: .92rem; }
 
+
+    .trust-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .trust-pill {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.025);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: .82rem;
+      font-weight: 750;
+    }
+    .audience-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap: 16px;
+    }
+    .audience-card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px;
+      background: linear-gradient(160deg, rgba(20,40,56,.76), rgba(13,26,38,.92));
+    }
+    .audience-card span { font-size: 1.65rem; display: block; margin-bottom: 10px; }
+    .audience-card h3 { margin: 0 0 7px; }
+    .audience-card p { margin: 0; color: var(--muted); font-size: .94rem; }
+    .outcome-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+    .outcome {
+      border: 1px solid rgba(79,157,255,.22);
+      border-radius: 18px;
+      padding: 22px;
+      background: rgba(79,157,255,.055);
+    }
+    .outcome strong { display:block; font-size:1.4rem; color:#fff; margin-bottom:4px; }
+    .outcome small { color:var(--muted); }
+    .founder-card {
+      display:grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 28px;
+      align-items:center;
+      border:1px solid var(--line);
+      border-radius:24px;
+      padding:30px;
+      background:linear-gradient(145deg,rgba(255,255,255,.03),rgba(79,157,255,.05));
+    }
+    .founder-badge {
+      min-height:220px;
+      display:grid;
+      place-items:center;
+      border-radius:18px;
+      border:1px solid var(--line);
+      background:radial-gradient(circle at 50% 30%,rgba(79,157,255,.25),transparent 48%),#08131f;
+      font-size:4rem;
+    }
+    .diagnostic-meta {
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:10px;
+      margin:14px 0 0;
+    }
+    .meta-box {
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:10px;
+      background:rgba(255,255,255,.022);
+    }
+    .meta-box small { display:block;color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em; }
+    .meta-box strong { font-size:.9rem; }
+
     @media (max-width: 900px) {
       .nav-links a:not(.button) { display: none; }
       .diagnostic-body,
@@ -582,6 +661,8 @@
       .steps-grid,
       .features-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
       .trade-strip { grid-template-columns: repeat(3, minmax(0,1fr)); }
+      .audience-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .founder-card { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 620px) {
@@ -590,6 +671,7 @@
       .features-grid,
       .failure-list { grid-template-columns: 1fr; }
       .trade-strip { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .audience-grid, .outcome-grid, .diagnostic-meta { grid-template-columns: 1fr; }
       .email-form { flex-direction: column; }
       .diagnostic-pane { padding: 20px; }
       .nav-inner { min-height: 64px; }
@@ -606,8 +688,9 @@
       </a>
       <div class="nav-links">
         <a href="#how">How it works</a>
+        <a href="#audience">Who it's for</a>
         <a href="#different">Why WrenchMode</a>
-        <a class="button button-primary" href="#demo">Try it free →</a>
+        <a class="button button-primary" href="#demo">Start a diagnosis →</a>
       </div>
     </div>
   </nav>
@@ -624,7 +707,7 @@
         </p>
         <div class="hero-actions">
           <a class="button button-primary" href="#demo">🚀 Try the Failure Analysis Engine Free</a>
-          <a class="button button-secondary" href="#how">See how it works</a>
+          <a class="button button-secondary" href="#how">Watch the workflow</a>
         </div>
         <div class="microcopy">No signup • No credit card • No CMMS required</div>
 
@@ -644,13 +727,13 @@
               </div>
               <button id="analyzeBtn" class="button button-primary" style="width:100%">Analyze failure →</button>
               <p class="microcopy" style="margin-bottom:0">
-                Demo output only. Production results should be connected to your diagnostic API.
+                Built for pumps, motors, conveyors, gearboxes, blowers, valves, dryers, HVAC, and other critical assets.
               </p>
             </div>
 
             <div class="diagnostic-pane" aria-live="polite">
               <div class="result-title">
-                <h3>Ranked causes</h3>
+                <h3>Most likely causes</h3>
                 <span class="confidence" id="resultStatus">Waiting for input</span>
               </div>
               <div class="cause-list" id="causeList">
@@ -712,6 +795,28 @@
               WrenchMode puts experienced troubleshooting logic into every technician's hands.
             </p>
           </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="audience">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Built for industrial maintenance</div>
+          <h2>Your team does not need another chatbot. It needs a faster path to the right check.</h2>
+          <p>WrenchMode helps the people closest to downtime make clearer decisions, capture what experienced workers know, and move from symptom to action.</p>
+        </div>
+        <div class="audience-grid">
+          <article class="audience-card"><span>👷🏾</span><h3>Maintenance Supervisors</h3><p>Standardize troubleshooting across shifts and reduce repeat calls to the same senior technician.</p></article>
+          <article class="audience-card"><span>🏭</span><h3>Maintenance Managers</h3><p>Improve response quality, reduce downtime exposure, and strengthen work-order documentation.</p></article>
+          <article class="audience-card"><span>⚙️</span><h3>Reliability Teams</h3><p>Turn recurring symptoms into structured failure patterns, PM improvements, and root-cause actions.</p></article>
+          <article class="audience-card"><span>🔧</span><h3>Industrial Technicians</h3><p>Get the next best inspection step, safety warning, tools, parts, and corrective action without digging through manuals.</p></article>
+        </div>
+        <div class="outcome-grid">
+          <div class="outcome"><strong>Faster diagnosis</strong><small>Rank likely causes before the troubleshooting path gets scattered.</small></div>
+          <div class="outcome"><strong>Consistent decisions</strong><small>Give every shift the same structured process for common failures.</small></div>
+          <div class="outcome"><strong>Knowledge retained</strong><small>Capture the practical know-how that normally walks out the door.</small></div>
         </div>
       </div>
     </section>
@@ -788,6 +893,20 @@
           <div class="trade"><span>🔥</span>Boilers & Steam</div>
           <div class="trade"><span>🚰</span>Plumbing & Piping</div>
           <div class="trade"><span>🖥</span>IT Infrastructure</div>
+        </div>
+      </div>
+    </section>
+
+
+    <section>
+      <div class="container">
+        <div class="founder-card">
+          <div class="founder-badge">⚙️🔧</div>
+          <div>
+            <div class="eyebrow">Built from the plant floor</div>
+            <h2 style="font-size:clamp(2rem,4vw,3.7rem);line-height:1.05;margin:14px 0;">Created by a maintenance leader — not a generic software team.</h2>
+            <p style="color:var(--muted);font-size:1.06rem;">WrenchMode was shaped by 19 years of hands-on industrial maintenance and leadership experience supporting critical wastewater infrastructure. The goal is simple: help maintenance teams diagnose faster, work safer, document better, and preserve the knowledge that keeps equipment running.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -883,7 +1002,7 @@
           </div>
           <div class="bar"><span style="width:${item[1]}%"></span></div>
           <div class="cause-confirm">
-            <button class="confirm-btn" data-index="${index}">Confirmed — show corrective action →</button>
+            <button class="confirm-btn" data-index="${index}">This matches — show repair plan →</button>
           </div>
         </div>
       `).join("");
@@ -923,9 +1042,9 @@
 
       setTimeout(() => {
         renderCauses(chooseLibrary(text));
-        resultStatus.textContent = "Demo analysis complete";
+        resultStatus.textContent = "Diagnosis ready";
         analyzeBtn.disabled = false;
-        analyzeBtn.textContent = "Analyze another failure →";
+        analyzeBtn.textContent = "Start diagnosis →";
       }, 700);
     });
 
